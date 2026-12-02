@@ -1,8 +1,20 @@
 Rails.application.routes.draw do
   devise_for :users
+
   resources :posts do
+    collection do
+      get "with_comments"
+      get "without_comments"
+      get "by_tag/:tag", to: "posts#by_tag", as: "tagged"
+      get "by_category/:category", to: "posts#by_category", as: "categorized"
+    end
+
     resources :comments
   end
+
+  get "profile", to: "profile#show", as: :profile
+  get "profile/edit", to: "profile#edit", as: :edit_profile
+  put "profile", to: "profile#update"
 
   get "welcome/index"
   # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html

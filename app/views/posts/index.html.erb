@@ -1,3 +1,15 @@
+<%
+  
+  category_list = []
+
+  Post.all.each do |post|
+    post.categories.each do |category|
+      category_list << category.name
+    end
+  end
+
+%>
+
 <p style="color: green"><%= notice %></p>
 
 <% content_for :title, "Posts" %>
@@ -7,6 +19,20 @@
 <% if can? :manage, Post %>
   <%= link_to "New post", new_post_path %>
   <br><br>
+<% end %>
+
+<hr><br>
+
+<%= link_to "All posts", posts_path %>
+<%= link_to "With comments", with_comments_posts_path %>
+<%= link_to "Without comments", without_comments_posts_path %>
+
+<hr><br>
+
+<%= link_to "All posts", posts_path %>
+
+<% category_list.uniq.each do |category_name| %>
+  <%= link_to category_name, categorized_posts_path(category_name) %>
 <% end %>
 
 <hr><br>

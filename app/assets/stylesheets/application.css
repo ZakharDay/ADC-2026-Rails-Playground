@@ -8,3 +8,9 @@
  *
  * Consider organizing styles into separate files for maintainability.
  */
+
+.comment {
+  padding: 10px;
+  margin: 10px;
+  border: 1px solid black;
+}

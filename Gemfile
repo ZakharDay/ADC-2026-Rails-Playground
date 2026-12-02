@@ -43,6 +43,8 @@ gem "carrierwave", "~> 3.0"
 
 gem "devise"
 gem "cancancan"
+gem "acts-as-taggable-on"
+gem "gemoji"
 
 group :development, :test do
   # See https://guides.rubyonrails.org/debugging_rails_applications.html#debugging-with-the-debug-gem

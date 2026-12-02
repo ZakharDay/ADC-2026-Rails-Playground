@@ -4,7 +4,7 @@ class Ability
   include CanCan::Ability
 
   def initialize(user)
-    can :read, :all
+    can [:read, :with_comments, :without_comments, :by_category, :by_tag], :all
 
     return unless user.present?
     can :manage, Post, user: user

@@ -1,4 +1,4 @@
-<div id="<%= dom_id comment %>">
+<div class="comment" id="<%= dom_id comment %>">
   <div>
     <strong>Body:</strong>
     <%= comment.body %>
@@ -8,4 +8,16 @@
     <strong>Author:</strong>
     <%= comment.user.email %>
   </div>
+
+  <% if comment.replies.any? %>
+    <% comment.replies.each do |reply| %>
+      <%= render reply %>
+  
+      <% if can? :manage, reply %>
+        <p>
+          <%= link_to "Destroy Comment", [@post, reply], data: { turbo_stream: false, turbo_method: :delete, turbo_confirm: "Are you sure?" } %>
+        </p>
+      <% end %>
+    <% end %>
+  <% end %>
 </div>

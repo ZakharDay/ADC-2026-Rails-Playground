@@ -7,6 +7,14 @@
   </div>
 
   <div>
+    <strong>Category:</strong>
+
+    <% post.categories.each do |category| %>
+      <%= link_to category.name, categorized_posts_path(category.name) %>
+    <% end %>
+  </div>
+
+  <div>
     <strong>Body:</strong>
     <%= post.body %>
   </div>
@@ -14,6 +22,29 @@
   <div>
     <strong>Author:</strong>
     <%= post.user.email %>
+  </div>
+
+  <div>
+    <strong>Tags:</strong>
+
+    <% post.tags.each do |tag| %>
+      <%= link_to tag.name, tagged_posts_path(tag.name) %>
+    <% end %>
+  </div>
+
+  <div>
+    <strong>Comments:</strong>
+    <%= post.comments_counter %>
+  </div>
+
+  <div>
+    <strong>Emojis:</strong>
+
+    <% post.stickers.each do |sticker| %>
+      <%= render_emoji(sticker.name) %>
+    <% end %>
+
+    <%#= render partial: "stickers", collections: post.stickers, as: :sticker %>
   </div>
 
 </div>

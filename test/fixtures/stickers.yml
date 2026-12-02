@@ -1,0 +1,13 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  name: MyString
+  body: MyText
+  stickerable_id: 1
+  stickerable_type: MyString
+
+two:
+  name: MyString
+  body: MyText
+  stickerable_id: 1
+  stickerable_type: MyString

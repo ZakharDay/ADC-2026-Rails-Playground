@@ -8,6 +8,26 @@ class PostsController < ApplicationController
     @posts = Post.all
   end
 
+  def with_comments
+    @posts = Post.with_comments
+    render :index
+  end
+
+  def without_comments
+    @posts = Post.without_comments
+    render :index
+  end
+
+  def by_category
+    @posts = Post.tagged_with(params[:category])
+    render :index
+  end
+
+  def by_tag
+    @posts = Post.tagged_with(params[:tag])
+    render :index
+  end
+
   # GET /posts/1 or /posts/1.json
   def show
   end
@@ -68,6 +88,6 @@ class PostsController < ApplicationController
 
     # Only allow a list of trusted parameters through.
     def post_params
-      params.expect(post: [ :title, :body, :cover ])
+      params.expect(post: [ :title, :body, :cover, :category_list, :tag_list ])
     end
 end

@@ -1,0 +1,12 @@
+<section>
+  <h1><%= @profile.username %></h1>
+  <p><%= @profile.about %></p>
+
+  <% @profile.stickers.each do |sticker| %>
+    <%= render_emoji(sticker.name) %>
+  <% end %>
+  
+  <%= link_to "Edit profile", edit_profile_path %>
+  <br>
+  <%= link_to "Edit account", edit_user_registration_path %>
+</section>
